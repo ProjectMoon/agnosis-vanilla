@@ -28,6 +28,12 @@ jobs:
       contents: write # Allow actions to create a digest
 
     steps:
+      - name: Add NodeJS deb repo
+        run: curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+
+      - name: Install NodeJS
+        run: apt update && apt install -y nodejs
+
       - name: Checkout code
         uses: actions/checkout@v6
 
