@@ -17,6 +17,8 @@ env:
 jobs:
   check_update:
     runs-on: docker
+    container:
+      image: ubuntu:latest
 
     outputs:
       has_updates: ${{ steps.set_output.outputs.has_updates }}

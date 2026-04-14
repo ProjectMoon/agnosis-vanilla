@@ -13,6 +13,8 @@ env:
 jobs:
   release:
     runs-on: docker
+    container:
+      image: ubuntu:latest
     permissions:
       contents: write # Allow actions to create release
       attestations: write # To create and write attestations
