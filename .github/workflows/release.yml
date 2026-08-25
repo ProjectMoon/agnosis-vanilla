@@ -12,24 +12,13 @@ env:
 
 jobs:
   release:
-    runs-on: docker
-    container:
-      image: ubuntu:latest
+    runs-on: ubuntu-latest
     permissions:
       contents: write # Allow actions to create release
       attestations: write # To create and write attestations
       id-token: write # Additional permissions for the persistence of the attestations
 
     steps:
-      - name: Install dependencies
-        run: apt-get update && apt-get install -y curl
-
-      - name: Add NodeJS deb repo
-        run: curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-
-      - name: Install NodeJS
-        run: apt update && apt install -y nodejs
-
       - name: Checkout
         uses: actions/checkout@v6
         with:
